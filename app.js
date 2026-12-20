@@ -1,4 +1,4 @@
-const toDoList = {
+const newTask = {
     tasks: [],
     count: 0
 };
@@ -12,13 +12,13 @@ const ExtendedTask = {
         this.tasks.push({title, description, priority, id});
     },
     deleteTask: function(id) {
-       const findTask = toDoList.tasks.findIndex(tasks => tasks.id === id);
+       const findTask = this.tasks.findIndex(tasks => tasks.id === id);
        if (findTask != -1) {
             this.tasks.splice(findTask, 1);
        }
     },
     updateTask: function(id, title, description, priority) {
-        const task = toDoList.tasks.find(tasks => tasks.id === id);
+        const task = this.tasks.find(tasks => tasks.id === id);
         if (task) {
             task.title = title;
             task.priority = priority;
@@ -29,10 +29,10 @@ const ExtendedTask = {
        this.tasks.sort((a, b) => a.priority - b.priority)
     }
 };
-const addTaskToDo = ExtendedTask.pushTask.bind(toDoList);
-const delTaskToDo = ExtendedTask.deleteTask.bind(toDoList);
-const updTaskToDo = ExtendedTask.updateTask.bind(toDoList);
-const sortTaskToDo = ExtendedTask.sortTask.bind(toDoList);
+const addTaskToDo = ExtendedTask.pushTask.bind(newTask);
+const delTaskToDo = ExtendedTask.deleteTask.bind(newTask);
+const updTaskToDo = ExtendedTask.updateTask.bind(newTask);
+const sortTaskToDo = ExtendedTask.sortTask.bind(newTask);
 
 addTaskToDo('Fist task', 'Readmy 1', 5);
 addTaskToDo('Second task', 'Readmy 2', 0);
@@ -43,5 +43,5 @@ addTaskToDo('Sex task', 'Readmy 6', 3);
 delTaskToDo(2);
 updTaskToDo(1,'Ten Task', 'No', 10),
 sortTaskToDo();
-console.log(toDoList.tasks);
+console.log(newTask.tasks);
 
