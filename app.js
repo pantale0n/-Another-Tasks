@@ -1,15 +1,16 @@
 const newTask = {
-    tasks: [],
-    count: 0
+  tasks: [{ 
+    id: 1, 
+    name: 'тест', 
+    description: 'описание', 
+    order: 0 }]
 };
 
 const ExtendedTask = {
     tasks: [],
-    count: 0,
-    pushTask: function(title, description, priority) {
-        this.count += 1;
-        let id = this.count;
-        this.tasks.push({title, description, priority, id});
+    pushTask: function(name, description, order) {
+        let id = this.tasks.length + 1;
+        this.tasks.push({id, name, description, order});
     },
     deleteTask: function(id) {
        const findTask = this.tasks.findIndex(tasks => tasks.id === id);
@@ -17,16 +18,16 @@ const ExtendedTask = {
             this.tasks.splice(findTask, 1);
        }
     },
-    updateTask: function(id, title, description, priority) {
+    updateTask: function(id, name, description, order) {
         const task = this.tasks.find(tasks => tasks.id === id);
         if (task) {
-            task.title = title;
-            task.priority = priority;
+            task.name = name;
+            task.order = order;
             task.description = description;
         }
     },
     sortTask: function() {
-       this.tasks.sort((a, b) => a.priority - b.priority)
+       this.tasks.sort((a, b) => a.order - b.order)
     }
 };
 const addTaskToDo = ExtendedTask.pushTask.bind(newTask);
@@ -41,7 +42,7 @@ addTaskToDo('Four task', 'Readmy 4', 6);
 addTaskToDo('Five task', 'Readmy 5', 8);
 addTaskToDo('Sex task', 'Readmy 6', 3);
 delTaskToDo(2);
-updTaskToDo(1,'Ten Task', 'No', 10),
+updTaskToDo(3,'Ten Task', 'No', 10),
 sortTaskToDo();
 console.log(newTask.tasks);
 
